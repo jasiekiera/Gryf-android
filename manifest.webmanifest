@@ -1,0 +1,9 @@
+{
+  "name": "GRYF — instrument ruchowy",
+  "short_name": "GRYF",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101315",
+  "theme_color": "#101315",
+  "orientation": "portrait"
+}

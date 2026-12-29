@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101315"><title>GRYF 0.3</title><link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#101315;--panel:#1b2124;--line:#354047;--muted:#aab5ba;--gold:#d8b27b;--white:#f4f0e9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#34414a 0,#101315 60%);color:var(--white);font:16px system-ui,-apple-system,sans-serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:17px 14px 32px}.head{display:flex;justify-content:space-between;align-items:center}.brand{font-size:27px;font-weight:850;letter-spacing:.18em}.tag{font-size:10px;color:var(--muted);border:1px solid var(--line);padding:6px 9px;border-radius:20px;letter-spacing:.1em}.lead{color:var(--muted);font-size:13px;margin:2px 0 15px}
+.hero{background:linear-gradient(145deg,#242d32,#171c1f);border:1px solid var(--line);border-radius:23px;padding:15px;box-shadow:0 18px 45px #0005}.strings{height:65px;display:flex;flex-direction:column;justify-content:space-around;align-items:center}.strings i{display:block;width:87%;height:1px;background:linear-gradient(90deg,transparent,#c19a64,transparent)}.note{text-align:center;font-size:42px;font-weight:300;letter-spacing:.04em}.hz{text-align:center;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.track{height:7px;background:#394247;border-radius:9px;margin:15px 3px 4px;position:relative}.center{position:absolute;left:50%;height:100%;width:2px;background:#7d898f}.needle{position:absolute;left:50%;top:-3px;width:13px;height:13px;border-radius:50%;background:var(--gold);transform:translateX(-50%);box-shadow:0 0 12px #d8b27b}.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+button,select{font:inherit}button{border:0;border-radius:13px;padding:13px;background:var(--gold);color:#171717;font-weight:750}button.secondary{background:#293238;border:1px solid var(--line);color:var(--white)}button:disabled{opacity:.5}.primary{width:100%;font-size:17px;margin-top:12px}.row{display:flex;gap:8px;margin-top:8px}.row button{flex:1}.status{text-align:center;color:var(--muted);font-size:12px;min-height:18px;margin-top:9px}.dot{display:inline-block;width:7px;height:7px;background:#748087;border-radius:50%;margin-right:7px}.dot.on{background:#9acb8b;box-shadow:0 0 8px #9acb8b}
+.section{margin-top:16px}.sectiontitle{font-size:11px;letter-spacing:.13em;color:var(--muted);margin:0 0 8px 3px;text-transform:uppercase}.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.preset{padding:11px 5px;background:#1a2023;border:1px solid var(--line);color:var(--white);font-size:13px}.preset.active{border-color:var(--gold);background:#292720}.preset small{display:block;color:var(--muted);font-size:10px;font-weight:400;margin-top:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}.control{padding:11px;background:var(--panel);border:1px solid var(--line);border-radius:14px}.control label{display:flex;justify-content:space-between;gap:5px;font-size:12px;color:var(--muted);margin-bottom:7px}.control output{color:var(--white)}input{width:100%;accent-color:var(--gold)}select{width:100%;background:#252e33;color:var(--white);border:1px solid var(--line);padding:9px;border-radius:9px}
+.tip{font-size:12px;line-height:1.55;color:var(--muted);margin:12px 3px 0}.tip strong{color:#e2c99e}.hidden{display:none}
+@media(max-width:390px){main{padding:13px 10px}.hero{padding:12px}.note{font-size:37px}.preset{font-size:12px}}
+</style></head><body><main>
+<header class="head"><div class="brand">GRYF</div><div class="tag">MOTION INSTRUMENT · 0.3</div></header>
+<p class="lead">Kontrabas w dłoni. Graj ruchem, nie menu.</p>
+<section class="hero">
+<div class="strings"><i></i><i></i><i></i><i></i></div>
+<div class="note" id="note">E1</div><div class="hz" id="hz">41,2 Hz · gotowy do gry</div>
+<div class="track"><i class="center"></i><i class="needle" id="needle"></i></div><div class="ends"><span>NIŻEJ</span><span>WYŻEJ</span></div>
+<button class="primary" id="start">Zacznij grać</button>
+<div class="row"><button class="secondary" id="calibrate" disabled>Ustaw środek</button><button class="secondary" id="mute" disabled>Wycisz</button></div>
+<div class="status" id="status"><i class="dot"></i>Uruchom instrument. Zacznij od małych ruchów.</div>
+</section>
+<section class="section"><p class="sectiontitle">Wybierz brzmienie</p><div class="presets">
+<button class="preset active" data-preset="arco">Arco<small>ciągły smyczek</small></button>
+<button class="preset" data-preset="drone">Dron<small>głęboki rezonans</small></button>
+<button class="preset" data-preset="pizz">Pizzicato<small>szarpnięcie struny</small></button>
+</div></section>
+<section class="section"><p class="sectiontitle">Dostrój, jeśli chcesz</p><div class="controls">
+<div class="control"><label for="range">Zakres <output id="rangeOut">1 oktawa</output></label><input id="range" type="range" min="1" max="3" value="1"></div>
+<div class="control"><label for="sensitivity">Czułość <output id="sensOut">35%</output></label><input id="sensitivity" type="range" min="10" max="100" value="35"></div>
+<div class="control"><label for="vibrato">Vibrato <output id="vibOut">22%</output></label><input id="vibrato" type="range" min="0" max="100" value="22"></div>
+<div class="control"><label for="bow">Smyczek <output id="bowOut">60%</output></label><input id="bow" type="range" min="0" max="100" value="60"></div>
+<div class="control"><label for="tuning">Strój bazowy</label><select id="tuning"><option value="28">E1 · kontrabas</option><option value="33">A1</option><option value="38">D2</option><option value="43">G2</option><option value="36">C2 · wiolonczela</option></select></div>
+<div class="control"><label for="axis">Oś wysokości</label><select id="axis"><option value="gamma">Lewo / prawo</option><option value="beta">Przód / tył</option></select></div>
+</div></section>
+<p class="tip"><strong>Prosty start:</strong> trzymaj telefon wygodnie, naciśnij „Zacznij grać”, potem „Ustaw środek”. Przechylaj nadgarstek o kilka stopni. Mały ruch, duża fraza. Nie musisz znać nut.</p>
+<p class="tip">Silnik 0.3 wykorzystuje syntezę harmoniczną i modelowane pobudzenie smyczkiem. Nadal nie są to nagrania prawdziwego kontrabasu. To prototyp kierunku brzmieniowego.</p>
+</main>
+<script>
+(()=>{const $=id=>document.getElementById(id),v=id=>+$(id).value;let ctx,master,filter,partials=[],lfo,lfoGain,exciter,exciterGain,active=false,origin=0,raw=0,alpha=0,smooth=0,raf=0,preset='arco',lastMidi=28,lastPluck=0;
+const names=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'],freq=m=>440*Math.pow(2,(m-69)/12),note=m=>names[(Math.round(m)%12+12)%12]+(Math.floor(Math.round(m)/12)-1);
+function say(s,on=false){$('status').innerHTML=`<i class="dot ${on?'on':''}"></i>${s}`}
+function makeAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Przeglądarka nie obsługuje Web Audio.');ctx=new AC();master=ctx.createGain();master.gain.value=.0001;master.connect(ctx.destination);filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=1300;filter.Q.value=1.1;filter.connect(master);
+for(let h=1;h<=9;h++){let o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';g.gain.value=(1/Math.pow(h,1.18))*(h===1?1.2:1);o.connect(g);g.connect(filter);o.start();partials.push({o,g,h});}
+lfo=ctx.createOscillator();lfo.frequency.value=5;lfoGain=ctx.createGain();lfo.connect(lfoGain);partials[0].o.frequency.value=freq(28);lfoGain.connect(partials[0].o.frequency);lfo.start();
+let b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;exciter=ctx.createBufferSource();exciter.buffer=b;exciter.loop=true;exciterGain=ctx.createGain();exciterGain.gain.value=0;exciter.connect(exciterGain);exciterGain.connect(filter);exciter.start();}
+function setPitch(m,t){let f=freq(m);partials.forEach(({o,h})=>o.frequency.setTargetAtTime(f*h,t,.045));}
+function pluck(t,level){master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(Math.max(.0001,level),t);master.gain.exponentialRampToValueAtTime(.0001,t+0.65);}
+function frame(){if(!active)return;let centered=Math.max(-1,Math.min(1,(raw-origin)/28*(v('sensitivity')/35)));smooth+=(centered-smooth)*.12;let midi=v('tuning')+(smooth+1)*.5*12*v('range'),t=ctx.currentTime;setPitch(midi,t);let expression=Math.min(1,Math.abs(alpha)/100),warm=v('bow')/100;
+lfo.frequency.setTargetAtTime(4.5+expression*3,t,.08);lfoGain.gain.setTargetAtTime(freq(midi)*(v('vibrato')/100)*(.00035+expression*.005),t,.08);
+filter.frequency.setTargetAtTime(preset==='drone'?300+warm*1000:350+warm*3900+expression*650,t,.06);
+exciterGain.gain.setTargetAtTime(preset==='arco'?.018*warm:preset==='drone'?.002:0,t,.08);
+partials.forEach(({g,h})=>{let base=1/Math.pow(h,1.18);g.gain.setTargetAtTime(base*(preset==='drone'?(h<4?1.2:.55):preset==='arco'?(h<6?1:.7):1),t,.08)});
+if(preset==='pizz'&&Math.abs(midi-lastMidi)>.23&&performance.now()-lastPluck>190){pluck(t,.17);lastPluck=performance.now();}else if(preset!=='pizz')master.gain.setTargetAtTime(preset==='drone'?.16:.13,t,.09);
+lastMidi=midi;$('note').textContent=note(midi);$('hz').textContent=freq(midi).toFixed(1)+' Hz · '+(Math.abs(raw-origin)<2?'środek':'ruch nadgarstka');$('needle').style.left=(50+smooth*46)+'%';raf=requestAnimationFrame(frame);}
+async function allowMotion(){if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){let p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw Error('Nie przyznano dostępu do czujników.');}window.addEventListener('deviceorientation',e=>{raw=$( 'axis').value==='gamma'?(e.gamma||0):(e.beta||0);alpha=e.alpha||0;},{passive:true});}
+$('start').onclick=async()=>{try{if(!ctx)makeAudio();await ctx.resume();await allowMotion();active=true;origin=raw;smooth=0;$('start').disabled=true;$('calibrate').disabled=false;$('mute').disabled=false;say('Grasz. Zacznij od małych ruchów nadgarstka.',true);frame();}catch(e){say(e.message||'Nie udało się uruchomić.');}};
+$('calibrate').onclick=()=>{origin=raw;smooth=0;say('Środek ustawiony. Teraz graj.');};
+$('mute').onclick=()=>{active=false;cancelAnimationFrame(raf);if(ctx)master.gain.setTargetAtTime(.0001,ctx.currentTime,.04);$('start').disabled=false;$('calibrate').disabled=true;$('mute').disabled=true;say('Wyciszono.');};
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{preset=b.dataset.preset;document.querySelectorAll('[data-preset]').forEach(x=>x.classList.toggle('active',x===b));say('Brzmienie: '+b.textContent.trim().replace(/\s+/g,' '),active);});
+[['range','rangeOut',x=>x+' '+(x==='1'?'oktawa':'oktawy')],['sensitivity','sensOut',x=>x+'%'],['vibrato','vibOut',x=>x+'%'],['bow','bowOut',x=>x+'%']].forEach(([a,b,f])=>$(a).oninput=()=>$(b).textContent=f($(a).value));
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
+</script></body></html>
